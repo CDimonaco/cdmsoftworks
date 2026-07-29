@@ -1,0 +1,45 @@
+---
+import type { Content } from '../content/schema';
+import Section from './Section.astro';
+
+export interface Props {
+  outside: Content['outside'];
+}
+
+const { outside } = Astro.props;
+---
+
+<Section id="outside-work" label={outside.label}>
+  <div class="grid">
+    {outside.items.map((item) => (
+      <div>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        {item.link && (
+          <a href={item.link.href} class="link">{item.link.label}</a>
+        )}
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 34px 44px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .grid p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+</style>

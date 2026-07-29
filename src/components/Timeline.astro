@@ -1,0 +1,75 @@
+---
+import type { Content } from '../content/schema';
+import Section from './Section.astro';
+
+export interface Props {
+  timeline: Content['timeline'];
+}
+
+const { timeline } = Astro.props;
+---
+
+<Section id="work" label={timeline.label}>
+  {timeline.items.map((item) => (
+    <div class="entry">
+      <div class="when">{item.when}</div>
+      <div class="body">
+        <div class="header">
+          <h3>{item.company}</h3>
+          <span class="role">{item.role}</span>
+        </div>
+        <p>{item.what}</p>
+      </div>
+    </div>
+  ))}
+</Section>
+
+<style>
+  .entry {
+    display: flex;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry:last-child {
+    border-bottom: none;
+  }
+
+  .when {
+    flex: 0 0 auto;
+    min-width: 118px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--label-muted);
+  }
+
+  .body {
+    flex: 1;
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+</style>
