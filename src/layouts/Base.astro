@@ -4,9 +4,13 @@ export interface Props {
   title: string;
   description: string;
   ogImage: string;
+  authorName: string;
 }
 
-const { lang, title, description, ogImage } = Astro.props;
+const { lang, title, description, ogImage, authorName } = Astro.props;
+const url = new URL(Astro.url);
+const canonical = `https://cdmsoftworks.it${url.pathname}`;
+const ogLocale = lang === 'it' ? 'it_IT' : 'en_US';
 ---
 
 <!doctype html>
@@ -16,12 +20,23 @@ const { lang, title, description, ogImage } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={authorName} />
+    <meta name="theme-color" content="#111417" />
 
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={`https://cdmsoftworks.it${ogImage}`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="cdmsoftworks" />
+    <meta property="og:locale" content={ogLocale} />
 
-    <link rel="canonical" href={Astro.url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`https://cdmsoftworks.it${ogImage}`} />
+
+    <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href="https://cdmsoftworks.it" />
     <link rel="alternate" hreflang="it" href="https://cdmsoftworks.it/it" />
 
@@ -36,6 +51,19 @@ const { lang, title, description, ogImage } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": authorName,
+      "url": "https://cdmsoftworks.it",
+      "image": `https://cdmsoftworks.it${ogImage}`,
+      "description": description,
+      "sameAs": [
+        "https://github.com/CDimonaco",
+        "https://www.linkedin.com/in/carmine-di-monaco/"
+      ]
+    })} />
   </head>
   <body>
     <slot />

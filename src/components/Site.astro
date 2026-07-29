@@ -23,6 +23,7 @@ const { content } = Astro.props;
   title={content.meta.title}
   description={content.meta.description}
   ogImage={content.meta.ogImage}
+  authorName={content.brand.name}
 >
   <Header brand={content.brand} nav={content.nav} currentLang={content.meta.lang} />
   <Hero hero={content.hero} links={content.links} />
