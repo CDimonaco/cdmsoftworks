@@ -1,0 +1,51 @@
+---
+import type { Content } from '../content/schema';
+import Section from './Section.astro';
+
+export interface Props {
+  principles: Content['principles'];
+}
+
+const { principles } = Astro.props;
+---
+
+<Section id="how-i-work" label={principles.label}>
+  <div class="grid">
+    {principles.items.map((item) => (
+      <div class="card">
+        <span class="card-rule" aria-hidden="true"></span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 40px 48px;
+  }
+
+  .card-rule {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+</style>

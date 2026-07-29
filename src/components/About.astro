@@ -1,0 +1,28 @@
+---
+import type { Content } from '../content/schema';
+import Section from './Section.astro';
+
+export interface Props {
+  about: Content['about'];
+}
+
+const { about } = Astro.props;
+---
+
+<Section id="about" label={about.label}>
+  {about.paragraphs.map((p) => (
+    <p set:html={p} />
+  ))}
+</Section>
+
+<style>
+  p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+</style>

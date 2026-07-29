@@ -1,0 +1,47 @@
+---
+import type { Content } from '../content/schema';
+import Section from './Section.astro';
+
+export interface Props {
+  tools: Content['tools'];
+}
+
+const { tools } = Astro.props;
+---
+
+<Section id="tools" label={tools.label}>
+  {tools.rows.map((row, i) => (
+    <div class="row">
+      <div class="area">{row.area}</div>
+      <div class="items">{row.items}</div>
+    </div>
+  ))}
+</Section>
+
+<style>
+  .row {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+
+  .row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .area {
+    flex: 0 0 160px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .items {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+</style>
