@@ -1,0 +1,45 @@
+---
+export interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<section {id} class="section">
+  <div class="label">{label}</div>
+  <div class="content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(28px, 5vw, 64px);
+    padding: clamp(56px, 9vw, 88px) clamp(20px, 5vw, 40px);
+    max-width: 1080px;
+    margin: 0 auto;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 80px;
+  }
+
+  .label {
+    flex: 0 0 auto;
+    min-width: 160px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--label-muted);
+  }
+
+  .content {
+    flex: 1 1 min(520px, 100%);
+    min-width: 0;
+    width: 100%;
+    max-width: 700px;
+  }
+</style>
