@@ -1,0 +1,97 @@
+---
+import type { Content } from '../content/schema';
+
+export interface Props {
+  brand: Content['brand'];
+  nav: Content['nav'];
+  currentLang: string;
+}
+
+const { brand, nav, currentLang } = Astro.props;
+const otherLang = currentLang === 'en' ? 'it' : 'en';
+const otherHref = otherLang === 'en' ? '/' : `/${otherLang}/`;
+---
+
+<header>
+  <a href="/" class="wordmark">
+    {brand.wordmark}<span class="cursor" aria-hidden="true"></span>
+  </a>
+  <nav>
+    {nav.map((item) => (
+      <a href={`#${item.id}`}>{item.label}</a>
+    ))}
+    <div class="lang">
+      <a href="/" class={currentLang === 'en' ? 'active' : ''}>EN</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/it/" class={currentLang === 'it' ? 'active' : ''}>IT</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px clamp(20px, 5vw, 40px);
+  }
+
+  .wordmark {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 3px;
+    background: var(--accent);
+    vertical-align: baseline;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .lang a {
+    color: var(--label-muted);
+  }
+
+  .lang a.active {
+    color: var(--text);
+  }
+
+  .sep {
+    color: var(--label-muted);
+  }
+</style>
