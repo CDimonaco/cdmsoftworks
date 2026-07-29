@@ -1,0 +1,108 @@
+---
+export interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  ogImage: string;
+}
+
+const { lang, title, description, ogImage } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="canonical" href={Astro.url} />
+    <link rel="alternate" hreflang="en" href="https://cdmsoftworks.it" />
+    <link rel="alternate" hreflang="it" href="https://cdmsoftworks.it/it" />
+
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #111417;
+    --bg-contrast: #0b2136;
+    --text: #f5f7f9;
+    --text-muted: #8f979e;
+    --text-strong: #e4e8ea;
+    --text-lead: #c3cace;
+    --accent: #7fae7a;
+    --accent-hover: #a6c9a2;
+    --accent-ink: #111417;
+    --rule: #1d2126;
+    --rule-navy: #16293a;
+    --border-button: #2c3237;
+    --border-button-navy: #24425a;
+    --label-muted: #6a7278;
+    --navy-muted: #a9bccb;
+    --navy-aside: #7f99ac;
+    --footer-navy: #5e768a;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
