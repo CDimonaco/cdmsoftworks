@@ -1,0 +1,9 @@
+---
+import Site from '../../components/Site.astro';
+import { validateContent } from '../../content/schema';
+import it from '../../content/it.json';
+
+validateContent(it);
+---
+
+<Site content={it} />

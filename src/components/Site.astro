@@ -1,0 +1,36 @@
+---
+import type { Content } from '../content/schema';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Principles from './Principles.astro';
+import Tools from './Tools.astro';
+import Timeline from './Timeline.astro';
+import Outside from './Outside.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+
+export interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+---
+
+<Base
+  lang={content.meta.lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  ogImage={content.meta.ogImage}
+>
+  <Header brand={content.brand} nav={content.nav} currentLang={content.meta.lang} />
+  <Hero hero={content.hero} links={content.links} />
+  <About about={content.about} />
+  <Principles principles={content.principles} />
+  <Tools tools={content.tools} />
+  <Timeline timeline={content.timeline} />
+  <Outside outside={content.outside} />
+  <Contact contact={content.contact} links={content.links} />
+  <Footer brand={content.brand} footer={content.footer} />
+</Base>
