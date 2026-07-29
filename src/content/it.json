@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "lang": "it",
+    "title": "Carmine Di Monaco — Software Engineer",
+    "description": "Software engineer con oltre dieci anni su sistemi distribuiti, piattaforme e open source. Napoli, Italia. Remoto.",
+    "ogImage": "/og.png"
+  },
+  "brand": {
+    "wordmark": "cdmsoftworks",
+    "name": "Carmine Di Monaco"
+  },
+  "nav": [
+    {
+      "id": "about",
+      "label": "chi sono"
+    },
+    {
+      "id": "how-i-work",
+      "label": "come lavoro"
+    },
+    {
+      "id": "work",
+      "label": "percorso"
+    },
+    {
+      "id": "contact",
+      "label": "contatti"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Software Engineer",
+    "title": "Carmine Di Monaco",
+    "lead": "Costruisco software da più di dieci anni. Go ed Elixir sul backend, grosse piattaforme Node e TypeScript, React sul front, Kubernetes dove si ripaga davvero. I sistemi su cui lavoro portano traffico vero e conseguenze vere, e devono restare leggibili molto dopo che me ne sono andato.",
+    "sub": "Qui non trovi un listino. Questa pagina serve solo a capire se ha senso farsi una chiacchierata: su un'architettura, su un team che si è incastrato, o su una decisione tecnica che nessuno vuole prendere.",
+    "primaryCta": "Scrivimi due righe",
+    "secondaryCta": "Guarda il codice"
+  },
+  "about": {
+    "label": "Chi sono",
+    "paragraphs": [
+      "Sono partito come backend developer e in più di dieci anni sono diventato full stack. Buona parte del tempo l'ho passata su sistemi distribuiti: identità, autenticazione e autorizzazione a livello enterprise, piattaforme di container consegnate a clienti paganti, prodotti che servono migliaia di utenti in contemporanea senza drammi. Ho avuto ruoli staff e principal, ho tenuto l'architettura dall'inizio alla fine e ho fatto crescere le persone che adesso la mantengono al posto mio.",
+      "Sono il maintainer principale di framework open source di autenticazione e autorizzazione, speaker abituale a conferenze Go, Elixir e PHP, e co-conduttore di <a href=\"https://gitbar.it\">Gitbar</a>, uno dei podcast tech italiani più longevi. Organizzo e coordino eventi tech locali e nazionali da anni. La community è dove ho imparato quasi tutto quello che so, ed è ancora dove verifico se un'idea sta in piedi.",
+      "Buona parte del mio lavoro è pubblica su GitHub. È il curriculum più onesto che posso mostrarti."
+    ]
+  },
+  "principles": {
+    "label": "Come lavoro",
+    "items": [
+      {
+        "title": "Prima i test",
+        "body": "Extreme programming preso alla lettera: TDD, refactoring continuo, pair o mob quando il problema è abbastanza grosso. È il modo più economico che conosco per non riscrivere tutto sei mesi dopo."
+      },
+      {
+        "title": "Agile senza il teatrino",
+        "body": "Iterazioni corte, feedback onesto, software funzionante in mano a qualcuno. Se un rito non porta a una decisione, lo elimino."
+      },
+      {
+        "title": "LLM nel flusso",
+        "body": "Uso gli strumenti AI nell'editor e nella pipeline, con lo stesso standard di tutto il resto: test, review, e la responsabilità è di chi firma il commit. Mi fanno andare più veloce, non decidono per me."
+      },
+      {
+        "title": "Codice che eredita qualcun altro",
+        "body": "Architettura semplice finché regge, confini chiari, niente furbizie. Chi arriva dopo deve poterlo leggere e cambiare senza chiamarmi."
+      }
+    ]
+  },
+  "tools": {
+    "label": "Strumenti",
+    "rows": [
+      {
+        "area": "Backend",
+        "items": "Go · Elixir · Node.js · TypeScript · PHP · Ruby"
+      },
+      {
+        "area": "Frontend",
+        "items": "React · Redux · Next.js · Vue · Nuxt"
+      },
+      {
+        "area": "Dati",
+        "items": "PostgreSQL · MongoDB · Elasticsearch · Solr · Cassandra"
+      },
+      {
+        "area": "Infrastruttura",
+        "items": "Kubernetes · Docker · ArgoCD · Prometheus · Grafana · GitOps"
+      }
+    ]
+  },
+  "timeline": {
+    "label": "Percorso",
+    "items": [
+      {
+        "when": "2026 — oggi",
+        "company": "Nearform",
+        "role": "Senior Software Engineer",
+        "what": "Sistemi distribuiti e una piattaforma di agenti AI distribuiti: progetto il runtime e il livello di coordinamento che permette agli agenti di girare in modo affidabile tra i servizi, con l'osservabilità e la gestione dei fallimenti che la produzione richiede. Node, TypeScript e Go, in team distribuiti a livello globale."
+      },
+      {
+        "when": "2025 — 2026",
+        "company": "Multiversity",
+        "role": "Principal Software Engineer",
+        "what": "Architettura, design e realizzazione dei sistemi centrali di una piattaforma e-learning cloud-native che serve migliaia di studenti in contemporanea. Ho definito la direzione architetturale insieme agli altri principal, preso in carico i problemi tecnici a maggiore impatto e fissato gli standard ingegneristici seguiti dai team. Node, PHP e Go."
+      },
+      {
+        "when": "2022 — 2025",
+        "company": "SUSE",
+        "role": "Staff Software Engineer",
+        "what": "Rancher e Trento: una distribuzione Kubernetes enterprise e una piattaforma di osservabilità per Linux business-critical. Ho tenuto il framework di autenticazione e autorizzazione, incluso l'SSO enterprise con SAML, OAuth e OIDC, e sviluppato componenti core di Kubernetes in Go. Tutto in chiaro, con clienti e community che leggevano ogni commit, e i junior del team portati a piena autonomia."
+      },
+      {
+        "when": "2020 — 2022",
+        "company": "Phoops",
+        "role": "Senior Full Stack Engineer",
+        "what": "Ho progettato soluzioni architetturali per programmi smart city, parlando direttamente con i clienti che dovevano conviverci. Clean e hexagonal architecture, Go, Node e Ruby dietro API REST e GraphQL, React e Vue sul front, Kubernetes self-hosted e gestito con pipeline GitOps."
+      },
+      {
+        "when": "2019 — 2020",
+        "company": "Bravo Savings Network",
+        "role": "Senior Full Stack Engineer",
+        "what": "Ho guidato il team tecnico su architettura e implementazione, a contatto stretto con management e stakeholder. Microservizi in Go, Node e Laravel, progressive web app e React con server-side rendering, con performance e monitoraggio in tempo reale trattati come feature."
+      },
+      {
+        "when": "2018 — 2019",
+        "company": "Extendi",
+        "role": "Full Stack Engineer",
+        "what": "Soluzioni semplici a problemi scomodi, dalla prima conversazione col cliente all'ultimo commit. Servizi REST e MVC in Ruby on Rails ed Elixir, dati relazionali e non con Solr e Cassandra, applicazioni React complesse e deploy scalabili su Kubernetes."
+      },
+      {
+        "when": "2017 — 2018",
+        "company": "Geouniq",
+        "role": "Full Stack Developer",
+        "what": "Servizi REST su Go e MongoDB, con React e JavaScript sul client. Qui ho imparato a progettare servizi Go scalabili e a rilasciarli con Docker."
+      },
+      {
+        "when": "2014 — 2015",
+        "company": "Libreye",
+        "role": "Founder & CTO",
+        "what": "Co-fondata una startup nata nella 012 Factory Academy, sostenuta da Google Developers e Microsoft BizSpark. Ho costruito il backend, affrontato le parti algoritmiche difficili e capito quanto costa guidare un team dal nulla."
+      }
+    ]
+  },
+  "outside": {
+    "label": "Fuori dall'orario",
+    "items": [
+      {
+        "title": "Gitbar",
+        "body": "Podcast tech italiano, da anni.",
+        "link": {
+          "href": "https://gitbar.it",
+          "label": "gitbar.it"
+        }
+      },
+      {
+        "title": "Conferenze",
+        "body": "Talk su Go, Elixir e PHP, in Italia e all'estero."
+      },
+      {
+        "title": "Open source",
+        "body": "Soprattutto lavoro di piattaforma in chiaro: workload agentici su Kubernetes, osservabilità e check per ambienti SAP critici, e librerie per dati smart city."
+      },
+      {
+        "title": "KytheronLabs",
+        "body": "Faccio parte di un collettivo indipendente di senior engineer a Napoli, che costruisce software per aziende che lo vogliono fatto bene.",
+        "link": {
+          "href": "https://www.kytheronlabs.com/it",
+          "label": "kytheronlabs.com"
+        }
+      },
+      {
+        "title": "Community",
+        "body": "Eventi tech locali e nazionali, organizzati e coordinati."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contatti",
+    "title": "Parliamone mezz'ora.",
+    "body": "Ho un lavoro a tempo pieno, quindi prendo pochissimo fuori: un paio di cose alla volta, di solito architettura, revisione tecnica o affiancamento a un team per un periodo. Dimmi qual è il problema e perché conta. Ti dico subito se sono la persona giusta o chi potrebbe esserlo.",
+    "aside": [
+      "Italia · remoto",
+      "CET"
+    ]
+  },
+  "links": {
+    "email": "talk@cdmsoftworks.it",
+    "github": {
+      "href": "https://github.com/CDimonaco",
+      "label": "github.com/CDimonaco"
+    },
+    "linkedin": {
+      "href": "https://www.linkedin.com/in/carmine-di-monaco/",
+      "label": "LinkedIn"
+    }
+  },
+  "footer": {
+    "line": "Carmine Di Monaco · 2026"
+  }
+}
