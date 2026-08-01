@@ -27,7 +27,8 @@ const { timeline } = Astro.props;
 <style>
   .entry {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 8px 24px;
     padding: 26px 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -46,6 +47,7 @@ const { timeline } = Astro.props;
 
   .body {
     flex: 1;
+    min-width: min(100%, 520px);
   }
 
   .header {
@@ -71,5 +73,11 @@ const { timeline } = Astro.props;
     font-size: 15px;
     line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .entry {
+      gap: 16px 24px;
+    }
   }
 </style>
